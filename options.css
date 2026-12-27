@@ -1,0 +1,22 @@
+body {
+  margin: 0;
+  font-family: system-ui, "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif;
+  background: #0b1210;
+  color: #e8ecef;
+}
+main { max-width: 640px; margin: 0 auto; padding: 40px 24px; line-height: 1.7; }
+h1 { font-size: 24px; }
+h2 { font-size: 17px; margin-top: 32px; }
+kbd {
+  padding: 1px 7px; border: 1px solid #4a5550; border-bottom-width: 2px;
+  border-radius: 4px; background: #1a2420; font-family: inherit;
+}
+.donate {
+  display: inline-block; padding: 10px 22px; border-radius: 999px;
+  background: #1ce783; color: #06281a; font-weight: 700; text-decoration: none;
+}
+.donate[aria-disabled="true"] { background: #2a3530; color: #8a9790; pointer-events: none; }
+.note { color: #9fb0a7; font-size: 13px; margin-top: 40px; }
+
+.donate-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.donate.sub { background: #232d29; color: #e8ecef; border: 1px solid #4a5550; }

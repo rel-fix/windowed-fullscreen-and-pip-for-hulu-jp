@@ -1,0 +1,29 @@
+/*
+ * ウィンドウ内フルスクリーン中は、Hulu のプレーヤー全体
+ * （映像・字幕オーバーレイ・コントロールを含む .hulu-player）を
+ * ブラウザの表示領域いっぱいに固定する。
+ * 内側の各層は親いっぱいに広がる作りで、video は object-fit: contain
+ * なので、縦横比は保たれたまま黒帯で埋まる（2026-12-27 実ページで確認）。
+ */
+html.hwf-on,
+html.hwf-on body {
+  overflow: hidden !important;
+}
+
+html.hwf-on .hulu-player {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  background: #000 !important;
+  z-index: 2147483646 !important;
+}
+
+/* 追加ボタンは既存のコントロールボタンと同じクラスで大きさを合わせる。
+   ここでは押下状態だけ分かるようにする。 */
+.hwf-button[aria-pressed="true"] svg {
+  color: #1ce783;
+}
