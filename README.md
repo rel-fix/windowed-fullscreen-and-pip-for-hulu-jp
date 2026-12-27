@@ -1,14 +1,15 @@
-# Windowed Fullscreen for Hulu.jp
+# Windowed Fullscreen & PiP for Hulu.jp
 
-Hulu.jp のプレーヤーを、OS の全画面にせずブラウザウィンドウいっぱいに広げる
-Chrome／Brave／Edge 拡張（Manifest V3）。
+Hulu.jp のプレーヤーを、OS の全画面にせずブラウザウィンドウいっぱいに広げる表示と、
+ピクチャー・イン・ピクチャーの小窓表示を切り替える Chrome／Brave／Edge 拡張（Manifest V3）。
 
 ![通常表示](store-assets/screenshot-1-before.png)
 ![ウィンドウ内フルスクリーン](store-assets/screenshot-2-windowed.png)
 
 ## 使い方
 
-- プレーヤー右下、設定とフルスクリーンの間に増えるボタンで切り替え
+- プレーヤー右下、設定とフルスクリーンの間に増える2つのボタンで切り替え
+  （左がピクチャー・イン・ピクチャー、右がウィンドウ内フルスクリーン）
 - `W` キーでも切り替え、`Esc` で解除
 - ツールバーの拡張アイコンでも切り替え（Hulu.jp のタブのみ）
 - 本物のフルスクリーン（`F`／フルスクリーンボタン）は従来どおり使える。
@@ -16,6 +17,7 @@ Chrome／Brave／Edge 拡張（Manifest V3）。
 
 映像は縦横比を保ったまま最大化され、余りは黒帯になる。字幕とコントロールも
 一緒に広がる。解除すると元のスクロール位置に戻る。
+ピクチャー・イン・ピクチャーの小窓には字幕は表示されない（映像だけが移るため）。
 
 ## 入れ方
 
@@ -30,8 +32,10 @@ Chrome／Brave／Edge 拡張（Manifest V3）。
 
 ## 仕組みと確認記録
 
-- 対象は `https://www.hulu.jp/*` と `https://hulu.jp/*`。権限の追加要求なし
-  （コンテンツスクリプトとツールバーアイコンのみ。外部送信なし）
+- 対象は `https://www.hulu.jp/*` と `https://hulu.jp/*`。権限は `storage` のみ
+  （ボタン表示設定の保存用。外部送信なし）
+- ウィンドウ内フルスクリーンは `content.js`、ピクチャー・イン・ピクチャーは
+  `pip.js` と、機能ごとにファイルを分けている
 - Hulu.jp の再生ページでは `.hulu-player` の中に映像・字幕・コントロールが
   すべて入っており、内側の各層は親いっぱいに広がる
 - そのため切り替えは `.hulu-player` を表示領域いっぱいに固定する CSS の
@@ -42,6 +46,8 @@ Chrome／Brave／Edge 拡張（Manifest V3）。
 
 ## 既知の制限
 
+- ピクチャー・イン・ピクチャーにショートカットキーは付けていない
+- 使わないボタンはオプションページで個別に非表示にできる
 - ホットキーは `W` 固定（Hulu の既存ショートカット Space／F／Esc／矢印／M／S と
   衝突しないため）。変更したくなったら設定画面を足す
 - Hulu 側が `.hulu-player` や `button[name="fullScreen"]` の名前を変えると

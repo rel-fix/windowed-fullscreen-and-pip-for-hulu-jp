@@ -18,13 +18,14 @@ HTML = """<!doctype html><html><head><meta charset=utf-8><style>
  ._player-control-button_x{width:54px;height:68px;background:none;border:0;color:#fff}
 </style></head><body>
 <div class="hulu-player">
-  <div class="hulu-player-container"><div class="video-js"><video></video></div></div>
+  <div class="hulu-player-container"><div class="video-js"><video muted playsinline></video></div></div>
   <div id="vtt-overlay"></div>
   <div class="controlsContainer"><div class="rightBtn">
     <button type="button" class="_player-control-button_x" name="settings" aria-label="設定">⚙</button>
     <button type="button" class="_player-control-button_x" name="fullScreen" aria-label="フルスクリーン">⛶</button>
   </div></div>
 </div>
+<script>const c=document.createElement("canvas");c.width=320;c.height=180;const g=c.getContext("2d");g.fillStyle="#336";g.fillRect(0,0,320,180);const v=document.querySelector("video");v.srcObject=c.captureStream(10);v.disablePictureInPicture=true;v.play();</script>
 <input id="search" value="">
 </body></html>"""
 
@@ -43,8 +44,29 @@ with sync_playwright() as p:
     page.wait_for_selector(".hwf-button")
     order = page.evaluate("""[...document.querySelector('.rightBtn').children]
         .map(c => c.getAttribute('aria-label'))""")
-    assert order == ["設定", "ウィンドウ内フルスクリーン", "フルスクリーン"], order
+    assert order == ["設定", "ピクチャー・イン・ピクチャー", "ウィンドウ内フルスクリーン", "フルスクリーン"], order
     assert rect(page, ".hulu-player") == [233, 100, 800, 450], rect(page, ".hulu-player")
+
+    page.wait_for_function("document.querySelector('video').readyState >= 2 && !document.querySelector('video').paused")
+    page.click(".hpip-button")  # PiP小窓を開く（禁止属性があっても開けること）
+    page.wait_for_function("document.pictureInPictureElement != null")
+    assert page.get_attribute(".hpip-button", "aria-pressed") == "true"
+    page.click(".hpip-button")  # PiP小窓を閉じる
+    page.wait_for_function("document.pictureInPictureElement == null")
+    assert page.get_attribute(".hpip-button", "aria-pressed") == "false"
+
+    # オプションの表示切り替え（保存値）で各ボタンが独立に消える・戻る
+    sw = ctx.service_workers[0] if ctx.service_workers else ctx.wait_for_event("serviceworker")
+    sw.evaluate("chrome.storage.sync.set({hpipShowButton: false})")
+    page.wait_for_selector(".hpip-button", state="detached")
+    assert page.query_selector(".hwf-button") is not None
+    sw.evaluate("chrome.storage.sync.set({hwfShowButton: false})")
+    page.wait_for_selector(".hwf-button", state="detached")
+    sw.evaluate("chrome.storage.sync.set({hpipShowButton: true, hwfShowButton: true})")
+    page.wait_for_selector(".hpip-button"); page.wait_for_selector(".hwf-button")
+    order = page.evaluate("""[...document.querySelector('.rightBtn').children]
+        .map(c => c.getAttribute('aria-label'))""")
+    assert order == ["設定", "ピクチャー・イン・ピクチャー", "ウィンドウ内フルスクリーン", "フルスクリーン"], order
 
     page.click(".hwf-button")  # ボタンでON
     assert rect(page, ".hulu-player") == [0, 0, 1280, 800], rect(page, ".hulu-player")

@@ -4,6 +4,7 @@
   const ROOT_CLASS = "hwf-on";
   const BUTTON_CLASS = "hwf-button";
   let savedScrollY = null;
+  let showButton = true;
 
   const player = () => document.querySelector(".hulu-player");
   const isOn = () => document.documentElement.classList.contains(ROOT_CLASS);
@@ -45,6 +46,10 @@
     </svg>`;
 
   function ensureButton() {
+    if (!showButton) {
+      document.querySelector(`.${BUTTON_CLASS}`)?.remove();
+      return;
+    }
     if (document.querySelector(`.${BUTTON_CLASS}`)) return;
     // フルスクリーンボタンは name="fullScreen"。その左隣へ差し込む。
     const fullscreenButton = document.querySelector('button[name="fullScreen"]');
@@ -103,6 +108,16 @@
   document.addEventListener("keydown", onKeydown, true);
   chrome.runtime.onMessage.addListener((message) => {
     if (message?.type === "hwf-toggle") toggle();
+  });
+  chrome.storage.sync.get({ hwfShowButton: true }, (items) => {
+    showButton = items.hwfShowButton;
+    ensureButton();
+  });
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area === "sync" && changes.hwfShowButton) {
+      showButton = changes.hwfShowButton.newValue;
+      ensureButton();
+    }
   });
   ensureButton();
 })();

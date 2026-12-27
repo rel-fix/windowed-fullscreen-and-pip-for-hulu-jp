@@ -24,6 +24,7 @@ html.hwf-on .hulu-player {
 
 /* 追加ボタンは既存のコントロールボタンと同じクラスで大きさを合わせる。
    ここでは押下状態だけ分かるようにする。 */
-.hwf-button[aria-pressed="true"] svg {
+.hwf-button[aria-pressed="true"] svg,
+.hpip-button[aria-pressed="true"] svg {
   color: #1ce783;
 }

@@ -1,0 +1,92 @@
+(() => {
+  "use strict";
+
+  const BUTTON_CLASS = "hpip-button";
+  let showButton = true;
+  const player = () => document.querySelector(".hulu-player");
+  const video = () => document.querySelector(".hulu-player video");
+  const isOn = () => document.pictureInPictureElement != null;
+
+  function syncButton() {
+    const button = document.querySelector(`.${BUTTON_CLASS}`);
+    if (!button) return;
+    button.setAttribute("aria-pressed", String(isOn()));
+    button.title = isOn()
+      ? "ピクチャー・イン・ピクチャーを終了"
+      : "ピクチャー・イン・ピクチャー";
+  }
+
+  async function toggle() {
+    try {
+      if (isOn()) {
+        await document.exitPictureInPicture();
+        return;
+      }
+      const v = video();
+      if (!v || !document.pictureInPictureEnabled) return;
+      // Hulu 側が PiP 禁止属性を付けていた場合だけ外してから要求する。
+      if (v.disablePictureInPicture) v.disablePictureInPicture = false;
+      await v.requestPictureInPicture();
+    } catch (error) {
+      // DRM 側で拒否された場合は理由をボタンに残し、再生には触らない。
+      const button = document.querySelector(`.${BUTTON_CLASS}`);
+      if (button) button.title = `ピクチャー・イン・ピクチャーを開けませんでした: ${error.name}`;
+      console.warn("[hulu-pip]", error);
+    } finally {
+      syncButton();
+    }
+  }
+
+  // 大きな画面の右下に小さな画面、という絵で PiP を表す。
+  const ICON = `
+    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em"
+         viewBox="0 0 50 50" fill="none" stroke="currentColor"
+         stroke-width="4" stroke-linejoin="round" aria-hidden="true">
+      <rect x="4" y="8" width="42" height="34" rx="3"/>
+      <rect x="26" y="26" width="16" height="12" rx="2" fill="currentColor" stroke="none"/>
+    </svg>`;
+
+  function ensureButton() {
+    if (!showButton) {
+      document.querySelector(`.${BUTTON_CLASS}`)?.remove();
+      return;
+    }
+    if (document.querySelector(`.${BUTTON_CLASS}`)) return;
+    const fullscreenButton = document.querySelector('button[name="fullScreen"]');
+    if (!fullscreenButton || !player()) return;
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = `${fullscreenButton.className} ${BUTTON_CLASS}`;
+    button.setAttribute("aria-label", "ピクチャー・イン・ピクチャー");
+    button.innerHTML = ICON;
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      toggle();
+    });
+    fullscreenButton.before(button);
+    syncButton();
+  }
+
+  document.addEventListener("enterpictureinpicture", syncButton, true);
+  document.addEventListener("leavepictureinpicture", syncButton, true);
+
+  const observer = new MutationObserver(ensureButton);
+  observer.observe(document.documentElement, { childList: true, subtree: true });
+
+  chrome.runtime.onMessage.addListener((message) => {
+    if (message?.type === "hpip-toggle") toggle();
+  });
+  chrome.storage.sync.get({ hpipShowButton: true }, (items) => {
+    showButton = items.hpipShowButton;
+    ensureButton();
+  });
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area === "sync" && changes.hpipShowButton) {
+      showButton = changes.hpipShowButton.newValue;
+      ensureButton();
+    }
+  });
+  ensureButton();
+})();
