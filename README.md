@@ -1,5 +1,10 @@
 # Windowed Fullscreen & PiP for Hulu.jp
 
+[![version](https://img.shields.io/badge/version-0.2.0-blue)](https://github.com/rel-fix/windowed-fullscreen-for-hulu-jp/releases)
+[![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![Ko-fiで寄付する](https://img.shields.io/badge/Ko--fi-寄付する-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/rel_fix)
+[![OFUSEで応援する](https://img.shields.io/badge/OFUSE-応援する-FF8C42)](https://ofuse.me/f9357f40)
+
 Hulu.jp のプレーヤーを、OS の全画面にせずブラウザウィンドウいっぱいに広げる表示と、
 ピクチャー・イン・ピクチャーの小窓表示を切り替える Chrome／Brave／Edge 拡張（Manifest V3）。
 
@@ -57,8 +62,8 @@ Hulu.jp のプレーヤーを、OS の全画面にせずブラウザウィンド
 
 この拡張機能は無料です。役に立ったら寄付で応援いただけると助かります。
 
-- Ko-fi: https://ko-fi.com/rel_fix
-- OFUSE: https://ofuse.me/f9357f40
+[![Ko-fiで寄付する](https://img.shields.io/badge/Ko--fi-寄付する-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/rel_fix)
+[![OFUSEで応援する](https://img.shields.io/badge/OFUSE-応援する-FF8C42)](https://ofuse.me/f9357f40)
 
 ## プライバシーと免責
 
