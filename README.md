@@ -6,8 +6,8 @@
 
 [![version](https://img.shields.io/badge/version-0.2.0-blue)](https://github.com/rel-fix/windowed-fullscreen-for-hulu-jp/releases)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![Ko-fiで寄付する](https://img.shields.io/badge/Ko--fi-寄付する-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/rel_fix)
-[![OFUSEで応援する](https://img.shields.io/badge/OFUSE-応援する-FF8C42)](https://ofuse.me/f9357f40)
+[![Ko-fiで寄付する](https://img.shields.io/badge/Ko--fi-%E5%AF%84%E4%BB%98%E3%81%99%E3%82%8B-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/rel_fix)
+[![OFUSEで応援する](https://img.shields.io/badge/OFUSE-%E5%BF%9C%E6%8F%B4%E3%81%99%E3%82%8B-FF8C42)](https://ofuse.me/f9357f40)
 
 </div>
 
@@ -90,8 +90,8 @@ flowchart LR
 
 この拡張機能は無料です。役に立ったら寄付で応援いただけると助かります。
 
-[![Ko-fiで寄付する](https://img.shields.io/badge/Ko--fi-寄付する-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/rel_fix)
-[![OFUSEで応援する](https://img.shields.io/badge/OFUSE-応援する-FF8C42)](https://ofuse.me/f9357f40)
+[![Ko-fiで寄付する](https://img.shields.io/badge/Ko--fi-%E5%AF%84%E4%BB%98%E3%81%99%E3%82%8B-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/rel_fix)
+[![OFUSEで応援する](https://img.shields.io/badge/OFUSE-%E5%BF%9C%E6%8F%B4%E3%81%99%E3%82%8B-FF8C42)](https://ofuse.me/f9357f40)
 
 ## プライバシーと免責
 
