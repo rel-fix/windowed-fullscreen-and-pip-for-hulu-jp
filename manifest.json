@@ -28,10 +28,10 @@
       ],
       "js": [
         "pip.js",
-        "content.js"
+        "windowed.js"
       ],
       "css": [
-        "content.css"
+        "windowed.css"
       ],
       "run_at": "document_idle"
     }
