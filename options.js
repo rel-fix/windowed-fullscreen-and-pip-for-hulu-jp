@@ -21,3 +21,22 @@ for (const [id, key] of [["show-pip", "hpipShowButton"], ["show-windowed", "hwfS
   chrome.storage.sync.get({ [key]: true }, (items) => { checkbox.checked = items[key]; });
   checkbox.addEventListener("change", () => chrome.storage.sync.set({ [key]: checkbox.checked }));
 }
+
+// ショートカットキーの変更。入力欄で押したキーを保存し、Backspaceで無効化する。
+for (const [id, key, fallback] of [["key-windowed", "hwfKey", "w"], ["key-pip", "hpipKey", "p"]]) {
+  const input = document.getElementById(id);
+  const show = (value) => { input.value = value ? value.toUpperCase() : "（なし）"; };
+  chrome.storage.sync.get({ [key]: fallback }, (items) => show(items[key]));
+  input.addEventListener("keydown", (event) => {
+    event.preventDefault();
+    if (event.key === "Backspace" || event.key === "Delete") {
+      chrome.storage.sync.set({ [key]: "" });
+      show("");
+      return;
+    }
+    if (event.key.length !== 1 || event.ctrlKey || event.metaKey || event.altKey) return;
+    const value = event.key.toLowerCase();
+    chrome.storage.sync.set({ [key]: value });
+    show(value);
+  });
+}

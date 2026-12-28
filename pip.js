@@ -3,6 +3,7 @@
 
   const BUTTON_CLASS = "hpip-button";
   let showButton = true;
+  let hotkey = "p";
   const player = () => document.querySelector(".hulu-player");
   const video = () => document.querySelector(".hulu-player video");
   const isOn = () => document.pictureInPictureElement != null;
@@ -11,9 +12,8 @@
     const button = document.querySelector(`.${BUTTON_CLASS}`);
     if (!button) return;
     button.setAttribute("aria-pressed", String(isOn()));
-    button.title = isOn()
-      ? "ピクチャー・イン・ピクチャーを終了"
-      : "ピクチャー・イン・ピクチャー";
+    const keyLabel = hotkey ? ` (${hotkey.toUpperCase()})` : "";
+    button.title = (isOn() ? "ピクチャー・イン・ピクチャーを終了" : "ピクチャー・イン・ピクチャー") + keyLabel;
   }
 
   async function toggle() {
@@ -69,6 +69,27 @@
     syncButton();
   }
 
+  function onKeydown(event) {
+    const target = event.target;
+    const editing =
+      target instanceof HTMLElement &&
+      (target.isContentEditable ||
+        ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName));
+    if (editing) return;
+    if (
+      hotkey && event.key.toLowerCase() === hotkey &&
+      !event.ctrlKey &&
+      !event.metaKey &&
+      !event.altKey &&
+      player()
+    ) {
+      event.preventDefault();
+      event.stopPropagation();
+      toggle();
+    }
+  }
+
+  document.addEventListener("keydown", onKeydown, true);
   document.addEventListener("enterpictureinpicture", syncButton, true);
   document.addEventListener("leavepictureinpicture", syncButton, true);
 
@@ -78,14 +99,20 @@
   chrome.runtime.onMessage.addListener((message) => {
     if (message?.type === "hpip-toggle") toggle();
   });
-  chrome.storage.sync.get({ hpipShowButton: true }, (items) => {
+  chrome.storage.sync.get({ hpipShowButton: true, hpipKey: "p" }, (items) => {
     showButton = items.hpipShowButton;
+    hotkey = items.hpipKey;
     ensureButton();
   });
   chrome.storage.onChanged.addListener((changes, area) => {
-    if (area === "sync" && changes.hpipShowButton) {
+    if (area !== "sync") return;
+    if (changes.hpipShowButton) {
       showButton = changes.hpipShowButton.newValue;
       ensureButton();
+    }
+    if (changes.hpipKey) {
+      hotkey = changes.hpipKey.newValue;
+      syncButton();
     }
   });
   ensureButton();

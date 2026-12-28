@@ -5,6 +5,7 @@
   const BUTTON_CLASS = "hwf-button";
   let savedScrollY = null;
   let showButton = true;
+  let hotkey = "w";
 
   const player = () => document.querySelector(".hulu-player");
   const isOn = () => document.documentElement.classList.contains(ROOT_CLASS);
@@ -31,9 +32,8 @@
     const button = document.querySelector(`.${BUTTON_CLASS}`);
     if (!button) return;
     button.setAttribute("aria-pressed", String(isOn()));
-    button.title = isOn()
-      ? "ウィンドウ内フルスクリーンを終了 (W / Esc)"
-      : "ウィンドウ内フルスクリーン (W)";
+    const keyLabel = hotkey ? ` (${hotkey.toUpperCase()}${isOn() ? " / Esc" : ""})` : isOn() ? " (Esc)" : "";
+    button.title = (isOn() ? "ウィンドウ内フルスクリーンを終了" : "ウィンドウ内フルスクリーン") + keyLabel;
   }
 
   // 四隅の枠＋中央の画面、という絵で「ウィンドウの中で全画面」を表す。
@@ -86,7 +86,7 @@
       return;
     }
     if (
-      (event.key === "w" || event.key === "W") &&
+      hotkey && event.key.toLowerCase() === hotkey &&
       !event.ctrlKey &&
       !event.metaKey &&
       !event.altKey
@@ -109,14 +109,20 @@
   chrome.runtime.onMessage.addListener((message) => {
     if (message?.type === "hwf-toggle") toggle();
   });
-  chrome.storage.sync.get({ hwfShowButton: true }, (items) => {
+  chrome.storage.sync.get({ hwfShowButton: true, hwfKey: "w" }, (items) => {
     showButton = items.hwfShowButton;
+    hotkey = items.hwfKey;
     ensureButton();
   });
   chrome.storage.onChanged.addListener((changes, area) => {
-    if (area === "sync" && changes.hwfShowButton) {
+    if (area !== "sync") return;
+    if (changes.hwfShowButton) {
       showButton = changes.hwfShowButton.newValue;
       ensureButton();
+    }
+    if (changes.hwfKey) {
+      hotkey = changes.hwfKey.newValue;
+      syncButton();
     }
   });
   ensureButton();
