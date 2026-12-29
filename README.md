@@ -40,7 +40,7 @@ Hulu.jp のプレーヤーを、OS の全画面にせずブラウザウィンド
 
 ## 入れ方
 
-ストア版: Chrome Web Store で公開中（v0.1.4。v0.2.0 は更新提出前）。
+ストア版: [Chrome Web Store](https://chromewebstore.google.com/detail/lphhkakdcmlceoopkcmefkifpolnkekj) で公開中（v0.1.4。v0.2.0 は更新提出前）。
 Microsoft Edge Add-ons は未公開。
 
 手動で入れる場合:
