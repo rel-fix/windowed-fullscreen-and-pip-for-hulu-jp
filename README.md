@@ -40,7 +40,8 @@ Hulu.jp のプレーヤーを、OS の全画面にせずブラウザウィンド
 
 ## 入れ方
 
-ストア版: Chrome Web Store / Microsoft Edge Add-ons（公開後にリンクを入れる）
+ストア版: Chrome Web Store で公開中（v0.1.4。v0.2.0 は更新提出前）。
+Microsoft Edge Add-ons は未公開。
 
 手動で入れる場合:
 
@@ -83,6 +84,7 @@ flowchart LR
 
 - ショートカットキーの既定は <kbd>W</kbd> と <kbd>P</kbd>（Hulu の既存ショートカット
   Space／F／Esc／矢印／M／S と衝突しないため）。オプションページで変更できる
+- ツールバーアイコンで切り替わるのはウィンドウ内フルスクリーンだけ
 - Hulu 側が `.hulu-player` や `button[name="fullScreen"]` の名前を変えると
   ボタンが出なくなる。その場合は実ページを再確認してセレクタを直す
 
@@ -95,7 +97,9 @@ flowchart LR
 
 ## プライバシーと免責
 
-データの収集や外部送信は行いません。詳細は [PRIVACY.md](PRIVACY.md) を参照してください。
+データの収集や外部送信は行いません。権限は `storage` のみで、
+ボタン表示とショートカットキーの設定保存にだけ使います。
+詳細は [PRIVACY.md](PRIVACY.md) を参照してください。
 
 本拡張機能は非公式であり、HJホールディングス株式会社およびHulu公式とは関係ありません。
 
