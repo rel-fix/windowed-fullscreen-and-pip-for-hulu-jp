@@ -2,8 +2,6 @@
 
 # Windowed Fullscreen & PiP for Hulu.jp
 
-**Hulu.jpのプレーヤーを、ブラウザウィンドウいっぱいに広げる。ピクチャー・イン・ピクチャーにも対応。**
-
 [![version](https://img.shields.io/badge/version-0.2.0-blue)](https://github.com/rel-fix/windowed-fullscreen-for-hulu-jp/releases)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Ko-fiで寄付する](https://img.shields.io/badge/Ko--fi-%E5%AF%84%E4%BB%98%E3%81%99%E3%82%8B-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/rel_fix)
@@ -30,12 +28,7 @@ Hulu.jp のプレーヤーを、OS の全画面にせずブラウザウィンド
 本物のフルスクリーン（<kbd>F</kbd>／フルスクリーンボタン）は従来どおり使える。
 ウィンドウ内表示中に全画面へ入って <kbd>Esc</kbd> で戻ると、ウィンドウ内表示に戻る。
 
-> [!NOTE]
-> データの収集や外部送信は行いません。権限は `storage` のみで、ボタン表示設定の保存にだけ使います。
-
-## 使い方
-
-プレーヤー右下、設定とフルスクリーンの間に増える2つのボタンで切り替えます
+切り替えボタンはプレーヤー右下、設定とフルスクリーンの間に増えます
 （左がピクチャー・イン・ピクチャー、右がウィンドウ内フルスクリーン）。
 
 ## 入れ方
