@@ -52,14 +52,6 @@ Microsoft Edge Add-ons は未公開。
 
 ## 仕組み
 
-```mermaid
-flowchart LR
-  A[ボタン / Wキー] --> B{切り替え}
-  B -->|ウィンドウ内フルスクリーン| C[".hulu-playerを表示領域いっぱいに固定"]
-  B -->|ピクチャー・イン・ピクチャー| D[映像を小窓へ]
-  C --> E[映像・字幕・コントロールが一緒に広がる]
-```
-
 - 対象は `https://www.hulu.jp/*` と `https://hulu.jp/*`
 - ウィンドウ内フルスクリーンは `windowed.js`、ピクチャー・イン・ピクチャーは
   `pip.js` と、機能ごとにファイルを分けている
