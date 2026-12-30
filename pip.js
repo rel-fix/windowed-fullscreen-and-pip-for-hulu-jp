@@ -18,10 +18,31 @@
     button.title = (isOn() ? "ピクチャー・イン・ピクチャーを終了" : "ピクチャー・イン・ピクチャー") + keyLabel;
   }
 
+  // Hulu 側のプレーヤー（Video.js）は PiP に入った直後に exitPictureInPicture() を
+  // 呼んで小窓を閉じてしまう。ページ側（メイン世界）でその呼び出しだけを止める。
+  // こちらの終了操作のときは目印を立てて通す。小窓の閉じるボタンはこの経路を通らない。
+  function installExitGuard() {
+    const script = document.createElement("script");
+    script.textContent = `(() => {
+      const orig = document.exitPictureInPicture.bind(document);
+      document.exitPictureInPicture = () =>
+        document.documentElement.dataset.hpipAllowExit === "1"
+          ? orig()
+          : Promise.resolve();
+    })();`;
+    document.documentElement.append(script);
+    script.remove();
+  }
+
   async function toggle() {
     try {
       if (isOn()) {
-        await document.exitPictureInPicture();
+        document.documentElement.dataset.hpipAllowExit = "1";
+        try {
+          await document.exitPictureInPicture();
+        } finally {
+          delete document.documentElement.dataset.hpipAllowExit;
+        }
         return;
       }
       const v = video();
@@ -117,5 +138,6 @@
       syncButton();
     }
   });
+  installExitGuard();
   ensureButton();
 })();
