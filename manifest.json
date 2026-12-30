@@ -34,6 +34,17 @@
         "windowed.css"
       ],
       "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.hulu.jp/*",
+        "https://hulu.jp/*"
+      ],
+      "js": [
+        "pip-guard.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
     }
   ],
   "options_ui": {
