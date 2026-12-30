@@ -2,7 +2,7 @@
 
 # Windowed Fullscreen & PiP for Hulu.jp
 
-[![version](https://img.shields.io/badge/version-0.2.1-blue)](https://github.com/rel-fix/windowed-fullscreen-and-pip-for-hulu-jp/releases)
+[![version](https://img.shields.io/badge/version-0.2.0-blue)](https://github.com/rel-fix/windowed-fullscreen-and-pip-for-hulu-jp/releases)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Ko-fiで寄付する](https://img.shields.io/badge/Ko--fi-%E5%AF%84%E4%BB%98%E3%81%99%E3%82%8B-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/rel_fix)
 [![OFUSEで応援する](https://img.shields.io/badge/OFUSE-%E5%BF%9C%E6%8F%B4%E3%81%99%E3%82%8B-FF8C42)](https://ofuse.me/f9357f40)
@@ -40,7 +40,7 @@ Hulu.jp のプレーヤーを、OS の全画面にせずブラウザウィンド
 
 ## 入れ方
 
-ストア版: [Chrome Web Store](https://chromewebstore.google.com/detail/lphhkakdcmlceoopkcmefkifpolnkekj) で公開中（v0.1.4。v0.2.1 は更新提出前）。
+ストア版: [Chrome Web Store](https://chromewebstore.google.com/detail/lphhkakdcmlceoopkcmefkifpolnkekj) で公開中（v0.1.4。v0.2.0 は更新提出前）。
 Microsoft Edge Add-ons は未公開。
 
 手動で入れる場合:
