@@ -52,6 +52,8 @@ Microsoft Edge Add-ons は未公開。
 
 ## 仕組み
 
+![仕組み](mechanism.png)
+
 - 対象は `https://www.hulu.jp/*` と `https://hulu.jp/*`
 - ウィンドウ内フルスクリーンは `windowed.js`、ピクチャー・イン・ピクチャーは
   `pip.js` と、機能ごとにファイルを分けている
