@@ -5,14 +5,7 @@ const DONATION_URLS = {
 };
 
 for (const [key, id] of [["kofi", "donate-kofi"], ["ofuse", "donate-ofuse"]]) {
-  const link = document.getElementById(id);
-  if (DONATION_URLS[key]) {
-    link.href = DONATION_URLS[key];
-  } else {
-    link.removeAttribute("href");
-    link.setAttribute("aria-disabled", "true");
-    link.textContent += "（準備中）";
-  }
+  document.getElementById(id).href = DONATION_URLS[key];
 }
 
 // ボタン表示の切り替え。PiP側とウィンドウ内フルスクリーン側で独立に保存する。

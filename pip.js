@@ -103,9 +103,6 @@
   const observer = new MutationObserver(ensureButton);
   observer.observe(document.documentElement, { childList: true, subtree: true });
 
-  chrome.runtime.onMessage.addListener((message) => {
-    if (message?.type === "hpip-toggle") toggle();
-  });
   chrome.storage.sync.get({ hpipShowButton: true, hpipKey: "p" }, (items) => {
     showButton = items.hpipShowButton;
     hotkey = items.hpipKey;
