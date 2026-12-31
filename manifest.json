@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Windowed Fullscreen & PiP for Hulu.jp",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "homepage_url": "https://github.com/rel-fix/windowed-fullscreen-and-pip-for-hulu-jp",
   "description": "Hulu.jpのプレーヤーをウィンドウいっぱいに広げる表示と、ピクチャー・イン・ピクチャーの小窓表示を、プレーヤー内のボタンで切り替えます。",
   "icons": {
