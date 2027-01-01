@@ -4,6 +4,8 @@
 
 [![version](https://img.shields.io/badge/version-0.2.1-blue)](https://github.com/rel-fix/windowed-fullscreen-and-pip-for-hulu-jp/releases)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)](https://developer.mozilla.org/docs/Web/JavaScript)
+[![Manifest V3](https://img.shields.io/badge/Manifest-V3-4285F4?logo=googlechrome&logoColor=white)](https://developer.chrome.com/docs/extensions/develop/migrate/what-is-mv3)
 [![Ko-fiで寄付する](https://img.shields.io/badge/Ko--fi-%E5%AF%84%E4%BB%98%E3%81%99%E3%82%8B-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/rel_fix)
 [![OFUSEで応援する](https://img.shields.io/badge/OFUSE-%E5%BF%9C%E6%8F%B4%E3%81%99%E3%82%8B-FF8C42)](https://ofuse.me/f9357f40)
 
